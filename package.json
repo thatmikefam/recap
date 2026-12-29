@@ -1,0 +1,32 @@
+{
+  "name": "recap",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && wrangler dev --local --var MOCK_AI:1 --var APP_PASSWORD:dev",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "setup": "node scripts/setup.mjs",
+    "deploy": "vite build && wrangler deploy",
+    "db:local": "wrangler d1 execute recap --local --file=schema.sql",
+    "share-setup": "node scripts/share-setup.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  }
+}

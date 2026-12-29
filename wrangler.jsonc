@@ -1,0 +1,31 @@
+{
+  // Recap: private AI notetaker. Runs on Cloudflare's free tier.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "recap",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "recap",
+      // `npm run setup` fills this in for you.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "vars": {
+    // Summary model. Any Workers AI text model that is not marked "Paid only" works here.
+    "LLM_MODEL": "@cf/openai/gpt-oss-120b"
+  },
+  "observability": { "enabled": true }
+  // Optional cloud audio storage (needs R2 enabled on your account, which asks for a card
+  // even though the first 10 GB are free). Without it, audio plays back on the device
+  // that recorded or uploaded it. To turn it on: `npx wrangler r2 bucket create recap-audio`
+  // then uncomment:
+  // ,"r2_buckets": [{ "binding": "AUDIO", "bucket_name": "recap-audio" }]
+}
